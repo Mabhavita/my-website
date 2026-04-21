@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mabhavita Technologies - Future of Electronics</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+            overflow-x: hidden;
+        }
+        /* Brand Logo Specific Styles */
+        .logo-text {
+            letter-spacing: -0.05em;
+            line-height: 1;
+        }
+        
+        /* Circuit Wave Animation & Glow */
+        .circuit-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 5s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.8));
+        }
+        
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { r: 1.5; opacity: 1; }
+            50% { r: 3; opacity: 0.5; }
+            100% { r: 1.5; opacity: 1; }
+        }
+
+        /* Aeroplan Animation */
+        .moving-aeroplane {
+            position: absolute;
+            top: 10%;
+            right: -150px;
+            z-index: 40;
+            animation: aeroFlight 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes aeroFlight {
+            0% { transform: translate(0, 0) rotate(-2deg); right: -150px; opacity: 0; }
+            5% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translate(-120vw, 100px) rotate(2deg); right: 100%; opacity: 0; }
+        }
+
+        /* Circuit Wave Block Background */
+        .circuit-block-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circuit-grid-overlay {
+            background-image: radial-gradient(circle, rgba(99, 102, 241, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Industry Image Overlays */
+        .industry-card {
+            overflow: hidden;
+            position: relative;
+            border-radius: 1.5rem;
+            height: 400px;
+        }
+        .industry-image {
+            transition: transform 0.5s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        .industry-card:hover .industry-image {
+            transform: scale(1.1);
+        }
+        .industry-overlay {
+            background: linear-gradient(to top, rgba(17, 24, 39, 0.95) 0%, rgba(17, 24, 39, 0.2) 100%);
+        }
+
+        /* Client Scroll Animation */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            display: flex;
+            width: max-content;
+            animation: scroll 25s linear infinite;
+        }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="text-gray-800">
+
+    <!-- Moving Aeroplan -->
+    <div class="moving-aeroplane">
+        <svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 30C10 25 30 20 80 20C100 20 115 25 115 30C115 35 100 40 80 40C30 40 10 35 10 30Z" fill="#CBD5E1" />
+            <path d="M15 30L5 10L15 10L25 30Z" fill="#94A3B8" />
+            <path d="M60 30L40 50L70 50L80 30Z" fill="#64748B" />
+            <path d="M60 30L40 10L70 10L80 30Z" fill="#64748B" />
+            <path d="M100 25C105 25 110 27 110 30C110 33 105 35 100 35Z" fill="#1E293B" />
+            <circle cx="112" cy="30" r="3" fill="#6366F1" class="pulse-dot" />
+        </svg>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#" class="flex items-center group">
+                        <div class="flex items-center bg-gray-900 px-5 py-2.5 rounded-lg shadow-inner border border-gray-800">
+                            <span class="text-xl md:text-2xl font-black text-white logo-text uppercase">MABHAVITA</span>
+                            <div class="mx-2 flex items-center justify-center">
+                                <svg width="45" height="24" viewBox="0 0 45 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform scale-110">
+                                    <path d="M4 12H10L14 4L22 20L28 12H34L38 16L42 8" stroke="#312e81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4 12H10L14 4L22 20L28 12H34L38 16L42 8" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="circuit-path"/>
+                                    <circle cx="4" cy="12" r="1.5" fill="#818cf8" class="pulse-dot" />
+                                </svg>
+                            </div>
+                            <span class="text-xl md:text-2xl font-black text-indigo-400 logo-text uppercase">Technologies</span>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#clients" class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition">Home</a>
+                    <a href="#industries" class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition">Industries</a>
+                    <a href="#products" class="text-sm font-semibold text-gray-600 hover:text-indigo-600 transition">Products</a>
+                </nav>
+                <div class="hidden md:flex items-center justify-end md:flex-1 lg:w-0">
+                    <button class="ml-4 whitespace-nowrap inline-flex items-center justify-center px-6 py-2 border border-transparent rounded-full shadow-sm text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">
+                        Contact Us
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative circuit-block-bg pt-12 pb-24 lg:pt-20 lg:pb-32">
+            <div class="circuit-grid-overlay"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+                    <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                        <div class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium bg-indigo-500/20 text-indigo-300 mb-6 border border-indigo-500/30">
+                            <span class="flex h-2 w-2 rounded-full bg-indigo-400 mr-2 animate-ping"></span>
+                            Mission Critical Engineering
+                        </div>
+                        <h1 class="text-5xl tracking-tight font-black text-white sm:text-7xl">
+                            Building <br/>
+                            <span class="text-indigo-400">Future of Technology.</span>
+                        </h1>
+                        <p class="mt-6 text-lg text-gray-300 leading-relaxed sm:text-xl">
+                           We integrate smart electronics to deliver reliable, high-performance platforms for the  Medical, Industrial, IOT and Automotive sectors.
+                        </p>
+                    </div>
+                    <div class="mt-12 lg:mt-0 lg:col-span-6">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-indigo-500/20">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200" alt="Global Connectivity" class="w-full h-auto object-cover opacity-90 transition-transform duration-700 hover:scale-105">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- Our Industries Section -->
+        <section id="industries" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+                <h2 class="text-indigo-600 font-bold tracking-widest uppercase text-sm">Targeted Sectors</h2>
+                <p class="mt-2 text-4xl font-black text-gray-900 sm:text-5xl">Our Industries</p>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="industry-card group">
+                    <div class="absolute inset-0 industry-image" style="background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800');"></div>
+                    <div class="absolute inset-0 industry-overlay"></div>
+                    <div class="relative h-full p-8 flex flex-col justify-end">
+                        <span class="text-indigo-400 font-bold text-xs uppercase tracking-widest mb-2">Healthcare</span>
+                        <h3 class="text-3xl font-black text-white">Medical Equipment</h3>
+                    </div>
+                </div>
+                <div class="industry-card group">
+                    <div class="absolute inset-0 industry-image" style="background-image: url('https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=800');"></div>
+                    <div class="absolute inset-0 industry-overlay"></div>
+                    <div class="relative h-full p-8 flex flex-col justify-end">
+                        <span class="text-indigo-400 font-bold text-xs uppercase tracking-widest mb-2">Automotive</span>
+                        <h3 class="text-3xl font-black text-white">EV chargers</h3>
+                    </div>
+                </div>
+                <div class="industry-card group">
+                    <div class="absolute inset-0 industry-image" style="background-image: url('https://useless-amber-uoazvzteri.edgeone.app/Gemini_Generated_Image_mm2c24mm2c24mm2c.png');"></div>
+                    <div class="absolute inset-0 industry-overlay"></div>
+                    <div class="relative h-full p-8 flex flex-col justify-end">
+                        <span class="text-indigo-400 font-bold text-xs uppercase tracking-widest mb-2">Industries</span>
+                        <h3 class="text-3xl font-black text-white">Smart Water Meters</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Showcase -->
+        <section id="products" class="py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+                <h2 class="text-indigo-600 font-bold tracking-widest uppercase text-sm">Engineering Excellence</h2>
+                <p class="mt-2 text-4xl font-black text-gray-900 sm:text-5xl">Our Products</p>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Smart Nutrition -->
+                <div class="flex flex-col bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-64 relative overflow-hidden bg-slate-900">
+                        <img src="https://added-pink-zqdxxyngfg.edgeone.app/Gemini_Generated_Image_jgvdvbjgvdvbjgvd.png" alt="Precision Mixing Station" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/30 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="px-2 py-0.5 bg-green-50 text-green-600 text-[10px] font-bold uppercase rounded-md tracking-widest">Medical . Wellness</span>
+                        <h3 class="text-xl font-black text-gray-900 mt-2 mb-2">Emergency Allart System</h3>
+                        <p class="text-gray-600 text-sm mb-6">Patients can easily call nurses whenever they need help. This ensures faster response times, better care, and a safer, more organized hospital environment.</p>
+                        <button class="w-full py-2 rounded-xl border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Details</button>
+                    </div>
+                </div>
+
+                <!-- Automated Pouring -->
+                <div class="flex flex-col bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-64 relative overflow-hidden bg-slate-900">
+                        <img src="https://unfair-silver-tqc7vsdgmw.edgeone.app/Gemini_Generated_Image_x728dpx728dpx728.png" alt="Fluid Control System" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-600/30 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="px-2 py-0.5 bg-red-50 text-red-600 text-[10px] font-bold uppercase rounded-md tracking-widest">Fluid Dispensing Systems</span>
+                        <h3 class="text-xl font-black text-gray-900 mt-2 mb-2">Hot & Cold beverage vending machine</h3>
+                        <p class="text-gray-600 text-sm mb-6">Our Hot & Cold Beverage Vending Machine offers a convenient way to enjoy a wide variety of drinks anytime..</p>
+                        <button class="w-full py-2 rounded-xl border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Details</button>
+                    </div>
+                </div>
+
+                <!-- Tactical Modules -->
+                <div class="flex flex-col bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-64 relative overflow-hidden bg-slate-900">
+                        <img src="https://wide-magenta-ca21x3uwxc.edgeone.app/Gemini_Generated_Image_yjvtf8yjvtf8yjvt.png" alt="Tactical Module" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-[10px] font-bold uppercase rounded-md tracking-widest">Industrial</span>
+                        <h3 class="text-xl font-black text-gray-900 mt-2 mb-2">Smart Water Meter</h3>
+                        <p class="text-gray-600 text-sm mb-6">Smart ultrasonic meter for precise water flow measurement with an easy-to-read display.</p>
+                        <button class="w-full py-2 rounded-xl border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Details</button>
+                    </div>
+                </div>
+
+                 <!-- Tactical Modules -->
+                <div class="flex flex-col bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-64 relative overflow-hidden bg-slate-900">
+                        <img src="https://slow-amber-dsnzvrbf8m.edgeone.app/Gemini_Generated_Image_1q35p01q35p01q35.png" alt="Tactical Module" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-[10px] font-bold uppercase rounded-md tracking-widest">Automotive</span>
+                        <h3 class="text-xl font-black text-gray-900 mt-2 mb-2">EV Charger</h3>
+                        <p class="text-gray-600 text-sm mb-6">Our EV Charging Bunk provides fast, reliable, and convenient charging for electric vehicles. Designed for homes, offices, and public spaces, it ensures safe and efficient energy delivery, helping you keep your EV ready to go anytime..</p>
+                        <button class="w-full py-2 rounded-xl border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Details</button>
+                    </div>
+                </div>
+
+                  <!-- Automated Pouring -->
+                <div class="flex flex-col bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-64 relative overflow-hidden bg-slate-900">
+                        <img src="https://remote-coral-zdgiohrz5m.edgeone.app/Gemini_Generated_Image_y21wney21wney21w.png" alt="Fluid Control System" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-600/30 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="px-2 py-0.5 bg-red-50 text-red-600 text-[10px] font-bold uppercase rounded-md tracking-widest">RF & NFC Techomlogy</span>
+                        <h3 class="text-xl font-black text-gray-900 mt-2 mb-2">RF and NFC Data Logger</h3>
+                        <p class="text-gray-600 text-sm mb-6">A smart solution for wireless data logging, monitoring, and tracking across multiple applications.</p>
+                        <button class="w-full py-2 rounded-xl border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Details</button>
+                    </div>
+                </div>
+
+
+                <!-- Edge Compute -->
+                <div class="flex flex-col bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-500 hover:-translate-y-2">
+                    <div class="h-64 relative overflow-hidden bg-slate-900">
+                        <img src="https://outside-magenta-ytc9c8lrt4.edgeone.app/Gemini_Generated_Image_v1cm26v1cm26v1cm.png" alt="Edge Module" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-br from-slate-500/20 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="px-2 py-0.5 bg-slate-50 text-slate-600 text-[10px] font-bold uppercase rounded-md tracking-widest">IoT • Telemetry</span>
+                        <h3 class="text-xl font-black text-gray-900 mt-2 mb-2">Payment Gateway</h3>
+                        <p class="text-gray-600 text-sm mb-6">Accept online payments quickly and securely with our payment gateway. It supports multiple payment methods and ensures safe, seamless transactions for both businesses and customers.</p>
+                        <button class="w-full py-2 rounded-xl border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-950 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="flex items-center">
+                    <div>
+                        <div class="flex items-center mb-1">
+                            <span class="text-2xl font-black text-white logo-text uppercase">Mabhavithe</span>
+                            <span class="text-2xl font-black text-indigo-400 logo-text uppercase ml-2">Technologies</span>
+                        </div>
+                        <p class="text-gray-500 text-sm">Precision. Performance. Progress.</p>
+                        <P class="text-gray-500 text-sm">mabhavithatechnologies@gmail.com</P>
+                        
+                    </div>
+                </div>
+                <div class="md:text-right text-gray-600 text-sm">
+                    &copy; 2026 Mabhavithe Technologies. 
+                    
+                     <p> Address:- #38 Arakere Layout Yelahanka Tlq Bengaluru 561203.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
